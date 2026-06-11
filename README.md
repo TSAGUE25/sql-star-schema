@@ -1,4 +1,4 @@
-# Modélisation en Étoile — Data Warehouse Analytique
+﻿# Modélisation en Étoile — Data Warehouse Analytique
 
 > **Construire un entrepôt de données pour piloter la performance commerciale**
 
@@ -114,9 +114,9 @@ Migration vers PostgreSQL/Snowflake. Ajout SCD Type 2. Connexion Power BI.
 
 ---
 
-## Auteur
+## Contributors
 
-**Emmanuel TSAGUE** — Data Scientist / Data Analyst
+**TSAGUE Emmanuel** — Data Scientist / Data Analyst
 Domaine : Data Engineering · Business Intelligence · Data Warehousing
 GitHub : [TSAGUE25](https://github.com/TSAGUE25)
 
