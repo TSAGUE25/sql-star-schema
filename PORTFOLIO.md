@@ -1,47 +1,13 @@
 ﻿# CAS D'USAGE — SQL Analytique & Modélisation en Étoile
 ## Construire un entrepôt de données analytique pour piloter la performance métier
 
-> **Auteur :** Emmanuel TSAGUE — Data Scientist / Data Analyst  
+> **Auteur :** TSAGUE EMMANUEL — Data Scientist / Data Analyst  
 > **Domaine :** Data Engineering, Business Intelligence, Data Warehousing  
 > **Repository GitHub :** `sql-star-schema-analytics`  
 > **Statut :** Portfolio — données simulées  
 > **Date :** Juin 2026
 
 ---
-
-## TABLE DES MATIÈRES
-
-1. Titre et résumé exécutif
-2. Contexte métier
-3. Pourquoi ce sujet existe dans l'organisation
-4. Problème métier formulé comme défi opérationnel
-5. Concepts fondamentaux — OLTP vs OLAP, entrepôt de données
-6. La modélisation en étoile — principe et anatomie
-7. Schéma en étoile complet du projet
-8. Données utilisées et sources
-9. Construction du schéma en étoile (ETL simulé)
-10. SQL analytique sur le schéma en étoile
-11. Requêtes avancées — CTE, fenêtres, agrégations multidimensionnelles
-12. Connexion Power BI — du schéma étoile au dashboard
-13. Démarche étape par étape
-14. Métriques utilisées
-15. Résultats attendus (simulés)
-16. Valeur métier
-17. Limites du projet
-18. Améliorations possibles
-19. Architecture GitHub recommandée
-20. README GitHub complet
-21. Version courte pour CV
-22. Version orale pour entretien
-23. Version portfolio longue
-24. Post LinkedIn professionnel
-25. Questions d'entretien avec réponses
-26. Compétences démontrées
-27. Tableau Compétence / Preuve / Valeur / Phrase CV
-28. Conseils pour publier sur GitHub
-
----
-
 ## 1. TITRE ET RÉSUMÉ EXÉCUTIF
 
 ### Titre complet
@@ -62,7 +28,6 @@ Une organisation dispose de données opérationnelles dans plusieurs systèmes (
 - Dashboard Power BI avec glisser-déposer direct depuis le schéma en étoile
 
 ---
-
 ## 2. CONTEXTE MÉTIER
 
 ### Le problème universel des bases opérationnelles
@@ -93,7 +58,6 @@ Un gestionnaire veut répondre à des questions comme :
 Ces questions impliquent **plusieurs dimensions simultanées** (temps, lieu, équipement, technicien) et nécessitent d'**agréger des millions de lignes**. Une base OLTP normalisée n'est pas faite pour ça. Le schéma en étoile, lui, est précisément conçu pour répondre à ces questions rapidement.
 
 ---
-
 ## 3. POURQUOI CE SUJET EXISTE DANS L'ORGANISATION
 
 ### Les 5 raisons concrètes
@@ -109,7 +73,6 @@ Ces questions impliquent **plusieurs dimensions simultanées** (temps, lieu, éq
 > **Single Source of Truth (Source Unique de Vérité) :** principe qui stipule qu'il ne doit exister qu'une seule définition officielle d'un indicateur, calculée de la même façon par tout le monde. Cela élimine les divergences entre reporting.
 
 ---
-
 ## 4. PROBLÈME MÉTIER FORMULÉ COMME DÉFI OPÉRATIONNEL
 
 ### Le problème principal
@@ -133,7 +96,6 @@ Ces questions impliquent **plusieurs dimensions simultanées** (temps, lieu, éq
 > **Self-service BI :** capacité pour un utilisateur non-technicien d'explorer les données et de créer ses propres rapports sans dépendre du service IT ou Data.
 
 ---
-
 ## 5. CONCEPTS FONDAMENTAUX
 
 ### OLTP vs OLAP — L'analogie du magasin
@@ -186,7 +148,6 @@ produits → catégories → fournisseurs
 Dans la base normalisée, une requête analytique nécessite 6 jointures. Dans le schéma étoile, 2 jointures suffisent.
 
 ---
-
 ## 6. LA MODÉLISATION EN ÉTOILE — PRINCIPE ET ANATOMIE
 
 ### Les deux composants d'un schéma en étoile
@@ -233,7 +194,6 @@ dim_produit ← FAIT_VENTES                  dim_client (avec région + segment)
 ```
 
 ---
-
 ## 7. SCHÉMA EN ÉTOILE COMPLET DU PROJET
 
 ### Cas d'usage : Analyse des ventes et contrats d'une organisation
@@ -330,7 +290,6 @@ dim_produit ← FAIT_VENTES                  dim_client (avec région + segment)
 | `saison` | Hiver, Printemps, Été, Automne | Hiver |
 
 ---
-
 ## 8. DONNÉES UTILISÉES ET SOURCES
 
 ### Sources simulées
@@ -359,7 +318,6 @@ dim_produit ← FAIT_VENTES                  dim_client (avec région + segment)
 > **SCD (Slowly Changing Dimension — Dimension à variation lente) :** gestion du changement d'attributs dans les dimensions. Type 1 : écraser la valeur (perd l'historique). Type 2 : créer une nouvelle ligne (conserve l'historique). Type 3 : ajouter une colonne "ancienne valeur" (compromis).
 
 ---
-
 ## 9. CONSTRUCTION DU SCHÉMA EN ÉTOILE (ETL SIMULÉ)
 
 ### Étape 1 : Création des tables
@@ -606,7 +564,6 @@ def load_fait_ventes(source_path: str, conn):
 > Dans un schéma en étoile, on charge toujours les dimensions EN PREMIER, puis la table de faits. Pourquoi ? Parce que les faits contiennent les clés étrangères qui référencent les dimensions. Si on charge les faits avant les dimensions, les clés étrangères ne peuvent pas être vérifiées.
 
 ---
-
 ## 10. SQL ANALYTIQUE SUR LE SCHÉMA EN ÉTOILE
 
 ### Le SQL en étoile est plus simple que le SQL normalisé
@@ -709,7 +666,6 @@ ORDER BY  ca_eur DESC;
 ```
 
 ---
-
 ## 11. REQUÊTES AVANCÉES
 
 ### A. Comparaison N vs N-1 avec fonctions fenêtres
@@ -912,7 +868,6 @@ ORDER BY z_score ASC;
 ```
 
 ---
-
 ## 12. CONNEXION POWER BI — DU SCHÉMA ÉTOILE AU DASHBOARD
 
 ### Pourquoi le schéma en étoile est idéal pour Power BI
@@ -964,7 +919,6 @@ for table in tables:
 ```
 
 ---
-
 ## 13. DÉMARCHE ÉTAPE PAR ÉTAPE
 
 ```
@@ -1004,7 +958,6 @@ PHASE 3 — EXPLOITATION (2-3 jours)
 | Granularité temps ? | "Journalier" | "Journalier — puis agréger dans les requêtes" |
 
 ---
-
 ## 14. MÉTRIQUES UTILISÉES
 
 ### Métriques métier calculées sur le schéma
@@ -1034,7 +987,6 @@ PHASE 3 — EXPLOITATION (2-3 jours)
 | **Taux de NULL dans les mesures** | Mesures non renseignées | < 1 % |
 
 ---
-
 ## 15. RÉSULTATS ATTENDUS (SIMULÉS)
 
 > **Rappel :** tous les chiffres sont **hypothétiques et simulés** à des fins pédagogiques.
@@ -1061,7 +1013,6 @@ PHASE 3 — EXPLOITATION (2-3 jours)
 | Compréhension par les métiers | Faible | Bonne | Adoption |
 
 ---
-
 ## 16. VALEUR MÉTIER
 
 > **Décision métier rendue possible :** Sans schéma en étoile, produire une analyse "CA par région × trimestre × segment client" nécessite un Data Engineer, 6 jointures, et 2 heures de travail. Avec le schéma en étoile, n'importe quel analyste ou même un manager averti peut glisser-déposer les dimensions dans Power BI et obtenir le résultat en 30 secondes.
@@ -1076,7 +1027,6 @@ PHASE 3 — EXPLOITATION (2-3 jours)
 | **Gouvernance** | Pas de dictionnaire de données | Schéma documenté, versionné | Conformité |
 
 ---
-
 ## 17. LIMITES DU PROJET
 
 | Limite | Description | Impact | Mitigation |
@@ -1092,7 +1042,6 @@ PHASE 3 — EXPLOITATION (2-3 jours)
 > **Partitionnement :** division d'une grande table en sous-parties physiques selon un critère (ex : une partition par année). Cela accélère les requêtes qui filtrent sur ce critère car SQL ne lit que la partition concernée.
 
 ---
-
 ## 18. AMÉLIORATIONS POSSIBLES
 
 | Amélioration | Description | Difficulté | Impact |
@@ -1115,7 +1064,6 @@ PHASE 3 — EXPLOITATION (2-3 jours)
 > **Data Catalog :** répertoire de toutes les données disponibles dans une organisation, avec leur description, leur propriétaire, leur qualité et leur utilisation. Facilite la gouvernance des données.
 
 ---
-
 ## 19. ARCHITECTURE GITHUB RECOMMANDÉE
 
 ### Nom du dépôt
@@ -1208,309 +1156,6 @@ sql-star-schema-analytics/
 ```
 
 ---
-
-## 20. README GITHUB COMPLET
-
-```markdown
-# SQL Star Schema Analytics
-## Entrepôt analytique en étoile pour le pilotage de la performance métier
-
-[![SQL](https://img.shields.io/badge/SQL-SQLite%20%7C%20PostgreSQL-blue)](https://sqlite.org)
-[![Python](https://img.shields.io/badge/Python-3.9+-green)](https://python.org)
-[![Power BI](https://img.shields.io/badge/Power%20BI-Ready-yellow)](https://powerbi.microsoft.com)
-[![Schema](https://img.shields.io/badge/Schema-Star%20Schema-orange)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
-
-> **Auteur :** Emmanuel TSAGUE — Data Analyst / Data Scientist  
-> **Domaine :** Data Warehousing, Business Intelligence, SQL Analytique  
-> **Données :** Entièrement simulées — aucune donnée confidentielle
-
----
-
-## Objectif
-
-Ce projet démontre la conception et l'exploitation d'un **schéma en étoile** (star schema)
-pour transformer des données opérationnelles en entrepôt analytique performant, directement
-connecté à Power BI.
-
----
-
-## Architecture du schéma
-
-```
-             DIM_TEMPS
-                 │
-DIM_CLIENT ─── FAIT_VENTES ─── DIM_PRODUIT
-                 │
-DIM_REGION ──── │ ──── DIM_COMMERCIAL
-```
-
-| Table | Type | Lignes (simulées) | Description |
-|-------|------|------------------|-------------|
-| `fait_ventes` | Faits | ~50 000 | Transactions de vente |
-| `dim_temps` | Dimension | 2 557 | Calendrier 2020-2026 |
-| `dim_client` | Dimension | 500 | Attributs clients |
-| `dim_produit` | Dimension | 50 | Catalogue produits |
-| `dim_region` | Dimension | 13 | Régions françaises |
-| `dim_commercial` | Dimension | 20 | Équipe commerciale |
-
----
-
-## Concepts démontrés
-
-### Modélisation
-- Schéma en étoile vs base normalisée
-- Grain de la table de faits
-- Dimension temps complète (jour → trimestre → année)
-- Mesures additives vs non additives
-- SCD Type 2 (gestion des changements)
-- Clés surrogates
-
-### SQL Analytique
-- Requêtes multi-dimensions (2 jointures)
-- CTE structurées pour la lisibilité
-- Fonctions fenêtres : `RANK`, `LAG`, `SUM OVER`, `PARTITION BY`
-- YTD, glissement 12 mois, comparaison N-1
-- ROLLUP et agrégations multi-niveaux
-- Pivot SQL (lignes → colonnes)
-- Détection d'anomalies statistiques (Z-score)
-
----
-
-## Résultats (hypothétiques — simulés)
-
-- Requête CA multi-dimension : **0,8 s** vs 18 s sur base normalisée
-- 15 requêtes analytiques documentées et réutilisables
-- Dashboard Power BI connecté directement au schéma
-
----
-
-## Installation
-
-```bash
-git clone https://github.com/emmanuel-tsague/sql-star-schema-analytics.git
-cd sql-star-schema-analytics
-pip install -r requirements.txt
-python data_sample/generate_star_schema.py
-```
-
----
-
-## Utilisation
-
-```python
-import sqlite3, pandas as pd
-conn = sqlite3.connect("data_sample/star_schema.db")
-
-# CA par région et trimestre
-df = pd.read_sql_query(
-    open("sql/03_analytique_base/ca_par_region_trimestre.sql").read(), conn
-)
-print(df.head(10))
-```
-
----
-
-## Avertissement
-
-> Données **entièrement simulées** à des fins pédagogiques.
-> Aucune organisation, aucun client, aucune donnée confidentielle.
-
----
-
-*Portfolio Data Science — Emmanuel TSAGUE*
-```
-
----
-
-## 21. VERSION COURTE POUR CV
-
-### Phrase CV Data Engineer / Data Analyst (complète)
-
-> Conception et exploitation d'un schéma en étoile (star schema) analytique : dimension temps enrichie, table de faits multi-dimensionnelle, ETL Python (résolution de clés surrogates, SCD Type 2), SQL analytique avancé (ROLLUP, fonctions fenêtres, Pareto, pivot), mesures additives vs non additives, connexion Power BI native — SQLite, PostgreSQL, Python, pandas.
-
-### Phrase CV condensée (1 ligne)
-
-> Star Schema analytique : dimension temps, table de faits, ETL Python, SQL avancé (ROLLUP, LAG, RANK), Power BI — Data Warehousing.
-
-### Bloc "Projets" du CV
-
-```
-PROJET — SQL Analytique & Modélisation en Étoile | Portfolio Data | 2025-2026
-──────────────────────────────────────────────────────────────────────────────
-• Conception d'un schéma en étoile : 1 table de faits + 5 dimensions
-• Génération complète de la dimension temps 2020-2026 (Python)
-• ETL Python : extraction, résolution des clés surrogates, contrôles qualité
-• SQL analytique : ROLLUP, fenêtres (LAG/RANK/SUM OVER), Pareto, pivot
-• Analyse OLAP : YTD, glissement 12 mois, comparaison N-1, détection anomalies
-• Connexion Power BI native via schéma en étoile + mesures DAX
-• Outils : SQL (SQLite / PostgreSQL), Python, pandas, Power BI
-```
-
----
-
-## 22. VERSION ORALE POUR ENTRETIEN
-
-### Script (2-3 minutes)
-
-> **Question :** "Qu'est-ce qu'un schéma en étoile et pourquoi l'utiliser ?"
-
----
-
-**[30 secondes — Problème]**
-
-"Dans beaucoup d'organisations, les données transactionnelles sont dans des bases normalisées — SAP, CRM, GMAO — qui sont optimisées pour les opérations quotidiennes, pas pour l'analyse. Pour croiser région × produit × trimestre sur 3 ans, il faut 6 jointures, 20 minutes, et souvent seul le DBA peut le faire. Le schéma en étoile résout ça."
-
-**[40 secondes — Le schéma en étoile]**
-
-"Le principe est simple : au centre, une table de faits qui contient les mesures qu'on veut analyser — montant, quantité, marge. Autour, des tables de dimensions qui contiennent les attributs descriptifs — client, produit, région, temps. Chaque dimension est reliée à la table de faits par une clé. La dimension temps est particulière : elle pré-calcule tous les attributs temporels — jour, mois, trimestre, année, week-end, férié — pour éviter des calculs répétés dans chaque requête."
-
-**[40 secondes — SQL et résultats]**
-
-"Sur ce schéma, les requêtes analytiques complexes ne nécessitent que 2 ou 3 jointures au lieu de 6. J'ai implémenté des analyses avancées : ROLLUP pour les sous-totaux automatiques, LAG pour les comparaisons N-1, SUM OVER PARTITION pour les glissements 12 mois, et une analyse de Pareto pour identifier les clients qui font 80 % du CA. Les résultats montrent un gain de performance de l'ordre de ×20 sur les requêtes analytiques courantes."
-
-**[30 secondes — Power BI et valeur]**
-
-"L'intérêt final est Power BI : quand on lui donne un schéma en étoile, il l'exploite nativement — ses mesures DAX correspondent exactement à notre modèle, et le self-service BI devient possible pour les équipes métier sans intervention technique."
-
-**[20 secondes — Limites]**
-
-"Les limites : SQLite est pour le portfolio, pas pour la production. En entreprise, on migrerait vers PostgreSQL ou directement BigQuery ou Snowflake, avec dbt pour versionner les transformations."
-
----
-
-### Phrases clés à retenir
-
-- "La dimension temps est la colonne vertébrale de tout schéma en étoile — on ne fait jamais de calcul de date dans les requêtes, tout est pré-calculé dans la dimension."
-- "Un fait est une mesure additive : on peut l'additionner. Une remise en pourcentage n'est pas additive : on l'agrège avec AVG, pas SUM."
-- "Le grain de la table de faits est la décision la plus importante — une ligne par transaction, pas une ligne par mois."
-- "Power BI et le schéma en étoile sont faits l'un pour l'autre — le moteur VertiPaq de Power BI est un moteur OLAP."
-
----
-
-## 23. VERSION PORTFOLIO LONGUE
-
-### Fiche projet complète
-
----
-
-#### RÉSUMÉ EXÉCUTIF
-
-Ce projet conçoit et exploite un entrepôt de données analytique basé sur un schéma en étoile, pour piloter la performance commerciale d'une organisation. À partir de données simulées, il démontre l'intégralité du cycle : conception du modèle, génération de la dimension temps, ETL Python avec résolution de clés surrogates, SQL analytique avancé (ROLLUP, fonctions fenêtres, détection d'anomalies), et connexion Power BI.
-
----
-
-#### COMPÉTENCES DATA WAREHOUSING DÉMONTRÉES
-
-**Modélisation :**
-Schéma en étoile · Table de faits · Tables de dimensions · Grain · Clé surrogate · Mesures additives/non-additives · SCD Type 2 · Dimension temps
-
-**ETL Python :**
-Extraction CSV · Résolution de clés surrogates · Gestion des orphelins · Contrôles post-chargement
-
-**SQL OLAP :**
-`ROLLUP` · `CUBE` · `GROUPING SETS` · `LAG` · `LEAD` · `RANK OVER PARTITION` · YTD · Glissement 12 mois · Pivot · Pareto · Détection d'anomalies Z-score
-
-**Business Intelligence :**
-Connexion Power BI · Mesures DAX · Self-service BI · Row-Level Security
-
----
-
-#### TRANSFÉRABILITÉ
-
-| Contexte | Application directe |
-|---------|---------------------|
-| **EDF / Enedis** | Fait consommations, dim_compteur, dim_client, dim_temps, dim_zone — reporting énergétique multi-dimensional |
-| **Maintenance industrielle** | Fait interventions, dim_équipement, dim_technicien, dim_site — pilotage GMAO |
-| **Commercial** | Fait ventes, dim_client, dim_produit, dim_commercial — CRM analytique |
-| **Finance** | Fait paiements, dim_contrat, dim_client — suivi encours et impayés |
-| **Collectivité** | Fait budgets, dim_service, dim_programme — pilotage budgétaire |
-
----
-
-## 24. POST LINKEDIN PROFESSIONNEL
-
----
-
-**Pourquoi votre reporting Power BI est lent ? Probablement parce que le modèle de données est mal conçu.**
-
-La plupart des tableaux de bord Power BI sous-performants ont un point commun : les données sont organisées comme dans la base transactionnelle — normalisées, avec 6-8 tables jointes entre elles.
-
-Power BI n'est pas fait pour ça.
-
-Power BI est fait pour le **schéma en étoile** : une table de faits au centre, des tables de dimensions autour.
-
-J'ai construit un cas d'usage complet qui démontre la différence :
-
-**Schéma normalisé → schéma en étoile :**
-- Requêtes analytiques : de 18 secondes à 0,8 seconde (simulé)
-- Jointures nécessaires : de 6 à 2
-- Accessibilité Power BI : de "seul le DBA peut" à "self-service pour les managers"
-
-**Ce que le projet couvre :**
-
-📐 Conception du modèle : grain, dimensions, mesures additives vs non additives
-
-⏱️ Dimension temps complète : jour, semaine, mois, trimestre, année, week-end, ferié — pré-calculés une fois pour toujours
-
-🔧 ETL Python : extraction des sources, résolution des clés surrogates, gestion des orphelins
-
-📊 SQL analytique avancé : ROLLUP, LAG pour la comparaison N-1, SUM OVER pour les glissements, Pareto pour identifier les 20 % de clients qui font 80 % du CA
-
-⚡ Connexion Power BI native : le schéma en étoile est le modèle natif de Power BI
-
-Un schéma bien pensé à la conception évite des mois de problèmes de performance en production.
-
----
-
-`#DataWarehouse` `#StarSchema` `#SQL` `#PowerBI` `#DataEngineering` `#OLAP` `#BusinessIntelligence` `#DataAnalyst` `#ETL` `#dbt`
-
----
-
-## 25. QUESTIONS D'ENTRETIEN AVEC RÉPONSES
-
-**Q1 : Quelle est la différence entre un schéma en étoile et un schéma en flocon ?**
-
-> Le schéma en étoile a des dimensions dénormalisées — une seule table par dimension, même si elle contient des hiérarchies (catégorie et famille sont dans la même table dim_produit). Le schéma en flocon normalise les dimensions en sous-tables (dim_produit → dim_categorie → dim_famille). Le schéma en étoile est plus simple à interroger (moins de jointures) et plus adapté à Power BI. Le schéma en flocon économise de l'espace disque mais complexifie les requêtes. Dans la pratique, Power BI recommande le schéma en étoile.
-
-**Q2 : Qu'est-ce que le grain d'une table de faits et pourquoi est-ce critique ?**
-
-> Le grain définit ce que représente chaque ligne de la table de faits. "Une ligne par transaction" est un grain fin. "Une ligne par client par mois" est un grain agrégé. Le choix du grain est la décision la plus importante de la modélisation. Un grain trop agrégé empêche des analyses détaillées. Un grain trop fin rend la table énorme. En règle générale, on choisit le grain le plus fin possible (transactionnel) et on agrège dans les requêtes.
-
-**Q3 : Qu'est-ce qu'une clé surrogate et pourquoi l'utiliser plutôt que la clé naturelle ?**
-
-> Une clé surrogate est un entier généré automatiquement, sans signification métier (1, 2, 3…). La clé naturelle est l'identifiant du système source (code client "CLI-0042"). On utilise la clé surrogate pour : gérer les SCD Type 2 (un même client peut avoir plusieurs versions avec des ids différents), éviter les problèmes si la clé naturelle change dans la source, et améliorer les performances des jointures (entier < texte).
-
-**Q4 : Qu'est-ce qu'une mesure additive, semi-additive et non additive ? Donnez des exemples.**
-
-> Additive : peut être sommée selon toutes les dimensions. Le montant de vente est additif — on peut additionner par client, par région, par mois, tout est cohérent. Semi-additive : peut être sommée selon certaines dimensions mais pas selon le temps. Un stock est additif par produit (stock total = somme des stocks), mais pas additif dans le temps (stock au 31/12 ≠ somme des stocks mensuels — on utilise la dernière valeur). Non additive : ne peut jamais être sommée directement. Un taux de remise de 10 % + 20 % ≠ 30 %. On utilise une moyenne pondérée ou un ratio.
-
-**Q5 : Qu'est-ce que le SCD Type 2 et quand l'utiliser ?**
-
-> SCD (Slowly Changing Dimension) gère les changements d'attributs dans les dimensions. Type 1 : on écrase l'ancienne valeur par la nouvelle (perte de l'historique). Type 2 : on crée une nouvelle ligne avec une date de début de validité, et on marque l'ancienne ligne comme "plus courante" (conservation complète de l'historique). On utilise le Type 2 quand l'analyse historique a du sens : si un client change de région en 2024, ses ventes de 2023 doivent toujours apparaître dans son ancienne région pour les analyses rétrospectives.
-
-**Q6 : Qu'est-ce que ROLLUP en SQL et quand l'utiliser ?**
-
-> ROLLUP est une extension de GROUP BY qui calcule automatiquement les sous-totaux selon une hiérarchie. `GROUP BY ROLLUP(region, trimestre)` produit : les totaux par région×trimestre, les sous-totaux par région (toutes trimestres), et le total général. Cela évite d'écrire plusieurs requêtes UNION pour obtenir les différents niveaux d'agrégation. Très utile pour les tableaux de bord financiers avec lignes de totaux.
-
-**Q7 : Pourquoi la dimension temps est-elle spéciale dans un schéma en étoile ?**
-
-> La dimension temps est la dimension universelle — presque toutes les analyses incluent une dimension temporelle. Elle est spéciale parce qu'on la génère entièrement en dehors des sources (on génère toutes les dates d'une plage, avec tous leurs attributs pré-calculés : mois, trimestre, année, week-end, férié). Cela permet d'écrire `WHERE dt.trimestre = 'T1'` au lieu de calculer le trimestre à partir de la date dans chaque requête. C'est une optimisation fondamentale.
-
-**Q8 : Comment gérer un fait orphelin (fait sans dimension correspondante) ?**
-
-> Un fait orphelin est une ligne de la table de faits dont la clé étrangère ne correspond à aucune ligne dans la dimension. La bonne pratique est de créer dans chaque dimension une ligne "Inconnu" ou "Non renseigné" avec un id = -1 ou 0. Lors du chargement ETL, les faits dont la dimension est introuvable reçoivent cet id spécial au lieu d'être exclus. Cela évite de perdre des données et permet de quantifier ce qui est non renseigné.
-
-**Q9 : Quelle est la différence entre le Data Warehouse et le Data Lake ?**
-
-> Le Data Warehouse est structuré, organisé selon un schéma défini (étoile, flocon), optimisé pour les requêtes analytiques SQL rapides. Les données y sont transformées et validées. Le Data Lake est un stockage brut de toutes les données dans leur format d'origine (CSV, JSON, logs, images). Il n'y a pas de schéma imposé à la création. L'approche moderne (Data Lakehouse) combine les deux : stockage brut dans le lac, transformé via dbt vers un entrepôt analytique.
-
-**Q10 : Pourquoi le schéma en étoile est-il optimal pour Power BI ?**
-
-> Power BI utilise en interne le moteur VertiPaq, qui est un moteur OLAP optimisé pour les schémas en étoile. Quand on lui donne un schéma en étoile, il : détecte automatiquement les relations entre tables, permet le filtrage croisé (slicer sur une dimension filtre tous les visuels), compresse efficacement les colonnes de dimension, et calcule les mesures DAX rapidement. Un schéma normalisé dans Power BI oblige à créer des relations complexes et ralentit considérablement le moteur.
-
----
-
 ## 26. COMPÉTENCES DÉMONTRÉES
 
 | Compétence | Preuve dans le projet | Valeur pour l'entreprise | Phrase CV |
@@ -1527,94 +1172,21 @@ Un schéma bien pensé à la conception évite des mois de problèmes de perform
 | **Python** | Génération dim_temps, ETL, export | Automatisation complète | "Automatisation ETL Python pour Data Warehouse" |
 | **GitHub** | Schéma documenté, versionné | Traçabilité, collaboration | "Modèle dimensionnel versionné et documenté sur GitHub" |
 | **Documentation** | Dictionnaire données, définition KPI | Gouvernance, onboarding | "Documentation métier du Data Warehouse" |
+---
+
+## Contact & Liens
+
+**TSAGUE EMMANUEL** - Data Scientist
+
+| | |
+|---|---|
+| Email | [emmatsague@yahoo.fr](mailto:emmatsague@yahoo.fr) |
+| GitHub | [github.com/TSAGUE25](https://github.com/TSAGUE25) |
+| Formation | Datascientest 2024 |
+| Experience | EDF MAD EDVANCE |
+| Domaines | Machine Learning - Data Analysis - Energie |
 
 ---
 
-## 27. TABLEAU COMPÉTENCE / PREUVE / VALEUR / PHRASE CV
-
-(Voir section 26 ci-dessus — tableau complet)
-
-### Résumé condensé
-
-```
-COMPÉTENCES CLÉS — SQL ANALYTIQUE & STAR SCHEMA
-──────────────────────────────────────────────────────────────────────────────
-Architecture  : Star Schema · Snowflake · Grain · Fact Table · Dimensions
-Modélisation  : Clés surrogates · SCD Type 1/2 · Mesures additives / non additives
-Dimension temps: Pré-calcul attributs · Jour/Semaine/Mois/Trimestre/Année/Férié
-ETL Python    : Extraction · Résolution FK · Orphelins · Contrôles post-load
-SQL OLAP      : ROLLUP · CUBE · GROUPING SETS · LAG · RANK · SUM OVER
-Analytique    : YTD · Glissement 12m · Comparaison N-1 · Pareto · Z-score
-BI            : Power BI · DAX · VertiPaq · Self-service BI
-Outils        : SQLite · PostgreSQL · Python · pandas · Power BI · dbt (notion)
-```
-
----
-
-## 28. CONSEILS POUR PUBLIER SUR GITHUB
-
-### Checklist avant publication
-
-- [ ] **Diagramme du schéma** : inclure une image PNG du schéma en étoile dans le README — c'est le premier élément que regarde un recruteur
-- [ ] **Script de génération complet** : `generate_star_schema.py` crée et peuple toute la base en une commande
-- [ ] **Requêtes SQL une par fichier** : ne pas mettre toutes les requêtes dans un seul fichier monolithique
-- [ ] **Headers SQL standardisés** : objectif, tables, grain, filtres pour chaque requête
-- [ ] **Données simulées uniquement** : vérifier qu'aucun nom réel n'apparaît
-- [ ] **Notebooks propres et commentés** : un notebook par phase (conception, ETL, analytique, Power BI)
-- [ ] **Dictionnaire de données** : expliquer chaque colonne de chaque table
-- [ ] **Différencier les mesures** : documenter quelles mesures sont additives, semi-additives, non additives
-
-### Comment présenter le schéma dans le README
-
-```markdown
-## Schéma en étoile
-
-![Schéma en étoile](figures/schema_etoile.png)
-
-| Table | Type | Grain / Description |
-|-------|------|---------------------|
-| `fait_ventes` | Faits | 1 ligne par transaction de vente |
-| `dim_temps` | Dimension | 1 ligne par jour (2020-2026) |
-| `dim_client` | Dimension | 1 ligne par client (version courante) |
-| `dim_produit` | Dimension | 1 ligne par produit du catalogue |
-| `dim_region` | Dimension | 1 ligne par région |
-| `dim_commercial` | Dimension | 1 ligne par commercial |
-```
-
----
-
-## ANNEXE — ENCADRÉS DE SYNTHÈSE
-
----
-
-> **À retenir — La règle des 3 questions de conception**
-> Avant de créer une table dans le schéma en étoile, répondre à : (1) Est-ce un fait (mesure numérique qu'on agrège) ou une dimension (attribut qui sert à filtrer/regrouper) ? (2) Quel est le grain — que représente exactement une ligne ? (3) Cette mesure est-elle additive ? Si oui, SUM. Si non, AVG ou ratio. Ces 3 questions évitent 90 % des erreurs de modélisation.
-
----
-
-> **Erreur fréquente — Mettre trop de colonnes dans la table de faits**
-> Une erreur classique est de mettre les libellés (nom du client, nom du produit) dans la table de faits pour "simplifier les jointures". C'est une mauvaise pratique : cela dénormalise la table de faits, crée de la redondance, et ralentit les requêtes. Les libellés appartiennent aux dimensions. La table de faits ne contient QUE des clés étrangères et des mesures numériques.
-
----
-
-> **Décision métier rendue possible — Le self-service BI**
-> Sans schéma en étoile, chaque nouveau rapport nécessite un Data Engineer ou un analyste SQL. Avec un schéma en étoile bien conçu dans Power BI, un manager peut glisser-déposer `dim_region[region]` et `fait_ventes[montant_eur]` pour obtenir un graphique CA par région en 10 secondes, sans écrire une seule ligne de SQL.
-
----
-
-> **Pourquoi ce choix technique ? — Dimension temps pré-calculée**
-> On aurait pu calculer le mois et le trimestre à la volée dans chaque requête avec `STRFTIME('%m', date)`. Mais cela serait recalculé à chaque exécution de chaque requête. La dimension temps pré-calcule ces attributs UNE SEULE FOIS. Sur 50 millions de transactions et 100 requêtes par jour, c'est un gain de performance considérable. De plus, les attributs comme "est_jour_ferie" ou "saison" sont impossibles à calculer à la volée sans une table de référence.
-
----
-
-> **À retenir — Schéma étoile et schéma flocon dans Power BI**
-> Power BI documente officiellement de préférer le schéma en étoile. Pourquoi ? Parce que chaque relation supplémentaire dans un schéma en flocon ralentit le moteur VertiPaq. "Flattenez" vos dimensions — intégrez catégorie et famille directement dans dim_produit plutôt que de créer dim_categorie et dim_famille séparées. Le gain de performance justifie la redondance de stockage.
-
----
-
-*Fin du document — Emmanuel TSAGUE — Portfolio Data Science — SQL Analytique & Modélisation en Étoile*
-
----
-
-**Mots-clés pour le référencement :**  
-star schema, schéma en étoile, data warehouse, OLAP, OLTP, table de faits, dimension temps, SCD Type 2, clé surrogate, ETL Python, SQL analytique, ROLLUP, fonctions fenêtres, LAG, RANK, Power BI, DAX, VertiPaq, Business Intelligence, Data Engineering, dbt, Emmanuel TSAGUE
+> Toutes les donnees de ce depot sont simulees et anonymisees.  
+> Aucune donnee reelle ou confidentielle n'est presente.
